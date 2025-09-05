@@ -6,7 +6,7 @@ It is a short/unfinished *cinematic visual novel* game with most of infrastructu
 Now, one can replace the demo assets with new story and artworks, probably in a larger scale, to create a new game of the same kind;
 or rearrange/reuse the core parts, add their own components to the collection, and have a story driven game with a different gameplay or in another genre.
 
-> We explain components of the demo game / sdk in the chapter [Anatomy of a Bow](./components-overview).
+> We explain components of the demo game / sdk in the [Project Overview](./project-overview).
 
 
 ## Software

@@ -1,7 +1,7 @@
 
 Let's take a quick look at the parts creating Bow the SDK.
 
-When we talk about Bow as the SDK (i.e. Software/Game Development Kit), we are referring to the topmost level of the project [repository](Bow),
+When we talk about Bow as the SDK (i.e. Software/Game Development Kit), we are referring to the topmost level of the project [repository][Bow],
 which is the sample game wrapping all the Bow components, including Bow runtime, and showcasing a common scenario to use them.
 In other words, instead of creating multiple individual parts and publishing them as a collection, we've made the kit
 as a coherent little game that bundles/wraps all the parts and demonstrate a practical way to use them together.
@@ -66,7 +66,7 @@ to be able to load content on demand, when your player is moving around the game
 
 The runtime is independent and pretty much isolated from the rest of the game.
 It communicates with the outside world through Godot signals.
-The module that prints the content is actually our [Console](#console), a listener to the runtime's whispers.
+The module that prints the content is actually our Console (see [internals](#internals)), a listener to the runtime's whispers.
 
 ### Chapters & Assets
 
@@ -125,7 +125,7 @@ Assets directory's structure is pretty much self-explanatory.
 Files are there placed under their purpose or category, and their position in the game (i.e. which scene).
 
 Unlike `chapters` that are handled by Bow runtime almost automatically, `assets` are what you use in the game-play `scenes` directly.
-These are sprites, sound-effects, musics, and more. The only exceptions are `voices` which will be loaded and handled again quite automatically by the [Console](#console).
+These are sprites, sound-effects, musics, and more. The only exceptions are `voices` which will be loaded and handled again quite automatically by the Console.
 
 ### Scenes
 
@@ -134,8 +134,6 @@ This scene includes the core UI parts, without being divided into sub-scenes. Ev
 You probably don't want to edit this scene, if you're happy with the genre and how the game looks and behaves.
 On the other hand, if you want to create a different game with different mechanics and only need the core parts,
 this tree is going to be an important playground to your dev team.
-
-> We discuss about the main scene and internals hosted by it later.
 
 If you are planing to create another cinematic visual novel, you probably only need to focus on the game's narrative and audio-visual assets
 mostly located inside `chapters` and `assets` directories, and of course `scenes` directory hosting Godot dot-tscn files for the cinematic part!
@@ -185,7 +183,7 @@ These are independent mostly from the artistic side of the game-play, so are sep
 ```
 
 These resources live in a world between core essential (somehow abstract) components such as [runtime](#runtime),
-and the body of your game which would be [chapters & assets](#chapters--assets), as well as (game-play) [scenes](#scenes).
+and the body of your game which would be [chapters & assets](#chapters--assets), as well as (game-play) scenes.
 
 If you take a look at the `internals/scripts/` subdirectory for example,
 you'll find the main scripts handling essential functionalities of the game.
@@ -219,7 +217,7 @@ Here are a brief look at each script:
   It mostly communicates with them through `pack` and `unpack` methods or those methods named alike.
 
 + `play`  
-  The most fundamental role of Play script is to load game-play [scenes](#scenes) on demand and to keep track of them.
+  The most fundamental role of Play script is to load game-play scenes on demand and to keep track of them.
   It takes care of that, when you jump from a scene to another by the demands of your story/narrative (defined in Arrow chapters),
   and when you are saving or restoring a game moment.
 
@@ -249,7 +247,7 @@ Before finishing this quite long chapter, let's take a look at how developer-lev
 By developer-level settings, we mean both the preset/default user preferences,
 and the configurations that are set fixed at development time for lower level behaviors.
 
-Many scripts consisting Bow, including [`scenes/scripts`](#scenes) (game-play boilerplate) and [`internals/scripts`](#internals),
+Many scripts consisting Bow, including `scenes/scripts` (game-play boilerplate) and `internals/scripts`,
 are designed to be attached to their respective game-play Godot nodes (e.g. their UI/control side in the `main.tscn` scene tree),
 and expose their important factors effecting their behaviors as [exported properties][godot-exported-properties],
 which can naturally be edited in the Godot [node inspector][godot-node-inspector].

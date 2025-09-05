@@ -1,7 +1,5 @@
 Hello & Welcome
 
-<div id="bow-logo" style="display: block; width: 5em; max-width: 64px; height: 5em; max-height: 64px; background-image: url(https://raw.githubusercontent.com/mhgolkar/Bow/refs/heads/main/icon.svg), url(../bow-sdk/icon.svg); background-position: center; background-size: cover;"></div><br/>
-
 [Bow] is the [Arrow] GDScript runtime and SDK, developed with [Godot] engine (v4).  
 It may be used to create highly story focused games, such as Visual Novels, Graphic Adventures, etc.
 
